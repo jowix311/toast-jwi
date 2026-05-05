@@ -5,9 +5,7 @@ import styles from "./ToastShelf.module.css";
 import { ToastContext } from "../ToastProvider";
 
 function ToastShelf() {
-  const { toasts, clearAllToast } = React.useContext(ToastContext);
-
-  useCloseAllToast({ clearAllToast });
+  const { toasts } = React.useContext(ToastContext);
 
   return (
     <ol
@@ -28,19 +26,3 @@ function ToastShelf() {
 }
 
 export default ToastShelf;
-
-function useCloseAllToast({ clearAllToast }) {
-  React.useEffect(() => {
-    const handleEscapeKey = (event) => {
-      if (event.key === "Escape") {
-        clearAllToast();
-      }
-    };
-
-    window.addEventListener("keydown", handleEscapeKey);
-
-    return () => {
-      window.removeEventListener("keydown", handleEscapeKey);
-    };
-  }, [clearAllToast]);
-}

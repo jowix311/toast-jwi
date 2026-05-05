@@ -1,5 +1,7 @@
 import React from "react";
 
+import useEscapeKey from "../../hooks/useEscapeKey";
+
 export const ToastContext = React.createContext();
 
 function ToastProvider({ children }) {
@@ -19,9 +21,11 @@ function ToastProvider({ children }) {
     });
   };
 
-  const clearAllToast = () => {
+  const clearAllToast = React.useCallback(() => {
     setToasts([]);
-  };
+  }, []);
+
+  useEscapeKey(clearAllToast);
 
   return (
     <ToastContext.Provider
