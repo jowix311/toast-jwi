@@ -6,13 +6,15 @@ import styles from "./ToastPlayground.module.css";
 
 import ToastShelf from "../ToastShelf";
 
+import { ToastContext } from "../ToastProvider";
+
 const VARIANT_OPTIONS = ["notice", "warning", "success", "error"];
 
 function ToastPlayground() {
   const defaultVariant = VARIANT_OPTIONS[0];
   const [message, setMessage] = React.useState("");
   const [variant, setVariant] = React.useState(defaultVariant);
-  const [toasts, setToasts] = React.useState([]);
+  const { handleAddToast } = React.useContext(ToastContext);
 
   const handleSubmit = (event) => {
     event.preventDefault();
@@ -20,21 +22,11 @@ function ToastPlayground() {
     setMessage("");
     setVariant(defaultVariant);
 
-    setToasts((currentToasts) => {
-      return [...currentToasts, { id: crypto.randomUUID(), message, variant }];
-    });
+    handleAddToast({ message, variant });
   };
 
   const handleVariantChange = (event) => {
     setVariant(event.target.value);
-  };
-
-  const handleCloseToast = (idToRemove) => {
-    setToasts((currentToasts) => {
-      return currentToasts.filter((toast) => {
-        return toast.id !== idToRemove;
-      });
-    });
   };
 
   return (
@@ -44,7 +36,7 @@ function ToastPlayground() {
         <h1>Toast Playground</h1>
       </header>
 
-      <ToastShelf toasts={toasts} handleCloseToast={handleCloseToast} />
+      <ToastShelf />
 
       <form onSubmit={handleSubmit}>
         <div className={styles.controlsWrapper}>
