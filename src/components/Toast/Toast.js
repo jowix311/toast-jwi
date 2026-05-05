@@ -18,10 +18,7 @@ const ICONS_BY_VARIANT = {
   error: AlertOctagon,
 };
 
-function Toast({ variant, message, isToastDisplayed, setIsToastDisplayed }) {
-  if (!isToastDisplayed) {
-    return null;
-  }
+function Toast({ id, variant, message, handleCloseToast }) {
   const Icon = ICONS_BY_VARIANT[variant];
   return (
     <div className={`${styles.toast} ${styles[variant]}`}>
@@ -32,7 +29,7 @@ function Toast({ variant, message, isToastDisplayed, setIsToastDisplayed }) {
       <button
         className={styles.closeButton}
         onClick={() => {
-          setIsToastDisplayed(false);
+          handleCloseToast(id);
         }}
       >
         <X size={24} />

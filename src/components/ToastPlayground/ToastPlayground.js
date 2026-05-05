@@ -4,22 +4,37 @@ import Button from "../Button";
 
 import styles from "./ToastPlayground.module.css";
 
-import Toast from "../Toast";
+import ToastShelf from "../ToastShelf";
 
 const VARIANT_OPTIONS = ["notice", "warning", "success", "error"];
 
 function ToastPlayground() {
+  const defaultVariant = VARIANT_OPTIONS[0];
   const [message, setMessage] = React.useState("");
-  const [variant, setVariant] = React.useState(VARIANT_OPTIONS[0]);
-  const [isToastDisplayed, setIsToastDisplayed] = React.useState(false);
+  const [variant, setVariant] = React.useState(defaultVariant);
+  const [toasts, setToasts] = React.useState([]);
 
   const handleSubmit = (event) => {
     event.preventDefault();
-    setIsToastDisplayed(true);
+
+    setMessage("");
+    setVariant(defaultVariant);
+
+    setToasts((currentToasts) => {
+      return [...currentToasts, { id: crypto.randomUUID(), message, variant }];
+    });
   };
 
   const handleVariantChange = (event) => {
     setVariant(event.target.value);
+  };
+
+  const handleCloseToast = (idToRemove) => {
+    setToasts((currentToasts) => {
+      return currentToasts.filter((toast) => {
+        return toast.id !== idToRemove;
+      });
+    });
   };
 
   return (
@@ -29,12 +44,7 @@ function ToastPlayground() {
         <h1>Toast Playground</h1>
       </header>
 
-      <Toast
-        variant={variant}
-        message={message}
-        isToastDisplayed={isToastDisplayed}
-        setIsToastDisplayed={setIsToastDisplayed}
-      />
+      <ToastShelf toasts={toasts} handleCloseToast={handleCloseToast} />
 
       <form onSubmit={handleSubmit}>
         <div className={styles.controlsWrapper}>
