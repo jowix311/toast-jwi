@@ -19,8 +19,14 @@ function ToastProvider({ children }) {
     });
   };
 
+  const clearAllToast = () => {
+    setToasts([]);
+  };
+
   return (
-    <ToastContext.Provider value={{ toasts, handleAddToast, handleCloseToast }}>
+    <ToastContext.Provider
+      value={{ toasts, handleAddToast, handleCloseToast, clearAllToast }}
+    >
       {children}
     </ToastContext.Provider>
   );
